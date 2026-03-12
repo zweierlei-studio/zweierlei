@@ -113,6 +113,10 @@
       max-width: 100%;
     }
 
+    picture {
+      display: block;
+    }
+
     [id] {
       scroll-margin-top: 24px;
     }
@@ -2369,7 +2373,10 @@
     <section id="about" class="editorial" aria-label="Brand Story">
       <article class="split">
         <figure class="split-media">
-          <img src="assets/website-sequence/1.jpg" alt="ZWEIERLEI Bild 1" style="--photo-filter: brightness(0.98) contrast(0.98) saturate(0.96); --photo-position: center 48%;">
+          <picture>
+            <source srcset="assets/website-sequence/1.webp" type="image/webp">
+            <img src="assets/website-sequence/1.jpg" alt="ZWEIERLEI Bild 1" width="1200" height="1600" fetchpriority="high" decoding="async" style="--photo-filter: brightness(0.98) contrast(0.98) saturate(0.96); --photo-position: center 48%;">
+          </picture>
         </figure>
         <div class="copy">
           <h2>Hi, wir sind...</h2>
@@ -2381,7 +2388,10 @@
 
       <article class="split reverse">
         <figure class="split-media">
-          <img src="assets/website-sequence/2.jpg" alt="ZWEIERLEI Bild 2" style="--photo-filter: brightness(1.08) contrast(0.98) saturate(0.94); --photo-position: center 32%;">
+          <picture>
+            <source srcset="assets/website-sequence/2.webp" type="image/webp">
+            <img src="assets/website-sequence/2.jpg" alt="ZWEIERLEI Bild 2" width="1600" height="1066" loading="lazy" decoding="async" style="--photo-filter: brightness(1.08) contrast(0.98) saturate(0.94); --photo-position: center 32%;">
+          </picture>
         </figure>
         <div class="copy">
           <h2>Wir arbeiten mit...</h2>
@@ -2395,16 +2405,32 @@
     <section id="portfolio" class="label" aria-label="Label Collage">
       <div class="label-top">
         <figure class="label-left">
-          <img src="assets/website-sequence/4.jpg" alt="ZWEIERLEI Bild 4" style="--photo-filter: brightness(0.98) contrast(0.98) saturate(0.96);">
+          <picture>
+            <source srcset="assets/website-sequence/4.webp" type="image/webp">
+            <img src="assets/website-sequence/4.jpg" alt="ZWEIERLEI Bild 4" width="1200" height="1600" loading="lazy" decoding="async" style="--photo-filter: brightness(0.98) contrast(0.98) saturate(0.96);">
+          </picture>
         </figure>
         <div class="collage">
-          <figure><img src="assets/website-sequence/5.jpg" alt="ZWEIERLEI Bild 5" style="--photo-filter: brightness(0.91) contrast(0.97) saturate(0.95);"></figure>
-          <figure><img src="assets/website-sequence/6.jpg" alt="ZWEIERLEI Bild 6" style="--photo-filter: brightness(0.85) contrast(0.95) saturate(0.93);"></figure>
+          <figure>
+            <picture>
+              <source srcset="assets/website-sequence/5.webp" type="image/webp">
+              <img src="assets/website-sequence/5.jpg" alt="ZWEIERLEI Bild 5" width="1200" height="1600" loading="lazy" decoding="async" style="--photo-filter: brightness(0.91) contrast(0.97) saturate(0.95);">
+            </picture>
+          </figure>
+          <figure>
+            <picture>
+              <source srcset="assets/website-sequence/6.webp" type="image/webp">
+              <img src="assets/website-sequence/6.jpg" alt="ZWEIERLEI Bild 6" width="1200" height="1600" loading="lazy" decoding="async" style="--photo-filter: brightness(0.85) contrast(0.95) saturate(0.93);">
+            </picture>
+          </figure>
         </div>
       </div>
       <article class="split label-focus story-split">
         <figure class="split-media">
-          <img src="assets/website-sequence/7.jpg" alt="ZWEIERLEI Bild 7" style="--photo-filter: brightness(1.12) contrast(0.98) saturate(0.95); --photo-position: center 52%;">
+          <picture>
+            <source srcset="assets/website-sequence/7.webp" type="image/webp">
+            <img src="assets/website-sequence/7.jpg" alt="ZWEIERLEI Bild 7" width="1600" height="1200" loading="lazy" decoding="async" style="--photo-filter: brightness(1.12) contrast(0.98) saturate(0.95); --photo-position: center 52%;">
+          </picture>
         </figure>
         <div class="copy">
           <h2>DAS MACHT UNSER LABEL AUS...</h2>
@@ -2416,7 +2442,10 @@
     <section class="values editorial" aria-label="Werte">
       <article class="split reverse story-split">
         <figure class="split-media">
-          <img src="assets/website-sequence/8.jpg" alt="ZWEIERLEI Bild 8" style="--photo-filter: brightness(0.92) contrast(0.97) saturate(0.95); --photo-position: center 42%;">
+          <picture>
+            <source srcset="assets/website-sequence/8.webp" type="image/webp">
+            <img src="assets/website-sequence/8.jpg" alt="ZWEIERLEI Bild 8" width="900" height="1600" loading="lazy" decoding="async" style="--photo-filter: brightness(0.92) contrast(0.97) saturate(0.95); --photo-position: center 42%;">
+          </picture>
         </figure>
         <div class="copy">
           <h2>IHR &amp; WIR...</h2>
