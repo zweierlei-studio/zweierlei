@@ -18,7 +18,7 @@
     document.documentElement.setAttribute("data-theme", mode);
     try { localStorage.setItem(STORAGE_KEY, mode); } catch {}
     if (themeMeta) {
-      themeMeta.setAttribute("content", mode === "dark" ? "#11100f" : "#ffffff");
+      themeMeta.setAttribute("content", mode === "dark" ? "#0b0b0b" : "#ffffff");
     }
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(mode === "dark"));
