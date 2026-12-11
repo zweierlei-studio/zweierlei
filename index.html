@@ -6,7 +6,16 @@
   <title>ZWEIERLEI - Portfolio</title>
   <meta name="description" content="ZWEIERLEI Portfolio: handgefertigter Schmuck, Brand Story und ausgewählte Arbeiten aus Bad Nauheim.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#11100f">
+  <script>
+    (() => {
+      const p = new URLSearchParams(location.search).get("theme");
+      let saved = null;
+      try { saved = localStorage.getItem("zweierlei_site_theme_v1"); } catch {}
+      const t = p === "dark" || p === "light" ? p : (saved === "dark" || saved === "light" ? saved : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
   <link rel="shortcut icon" href="assets/brand/favicon.ico">
@@ -2349,6 +2358,129 @@
         transition: none !important;
       }
     }
+
+    /* === ZWEIERLEI Dark Mode + Umschalter (identisch zum Shop) === */
+    :root {
+      color-scheme: light;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar > a {
+      justify-self: center;
+      min-width: 0;
+    }
+
+    .topbar-spacer {
+      width: 44px;
+      height: 44px;
+      display: block;
+    }
+
+    .theme-toggle {
+      justify-self: end;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+
+    .theme-toggle:hover {
+      opacity: 0.65;
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-moon {
+      display: none;
+    }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun {
+      display: block;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #11100f;
+      --surface: #1e1c19;
+      --ink: #f7f4ee;
+      --muted: #ded9cf;
+      --line: rgba(243, 239, 232, 0.14);
+      --soft: #1c1a17;
+      --soft-2: #24211d;
+    }
+
+    html[data-theme="dark"] body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .announcement {
+      background: rgba(17, 16, 15, 0.94);
+      border-bottom-color: var(--line);
+      color: #b8b1a5;
+    }
+
+    html[data-theme="dark"] .topbar {
+      background: rgba(17, 16, 15, 0.92);
+      border-bottom-color: var(--line);
+    }
+
+    html[data-theme="dark"] .logo {
+      filter: invert(0.95) sepia(0.06);
+    }
+
+    html[data-theme="dark"] .editorial .copy h2,
+    html[data-theme="dark"] .story-split .copy h2,
+    html[data-theme="dark"] .foot-brand {
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .editorial .copy p,
+    html[data-theme="dark"] .story-split .copy p,
+    html[data-theme="dark"] .foot-links a {
+      color: var(--muted);
+    }
+
+    html[data-theme="dark"] .foot-links a:hover {
+      color: var(--ink);
+    }
+
+    html[data-theme="dark"] .split-media,
+    html[data-theme="dark"] .label-left,
+    html[data-theme="dark"] .collage figure {
+      background: var(--soft-2);
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        grid-template-columns: 44px 1fr 44px;
+      }
+
+      .logo {
+        width: min(62vw, 300px);
+        max-width: 100%;
+      }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -2367,9 +2499,19 @@
 
   <main class="site">
     <header class="topbar">
+      <span class="topbar-spacer" aria-hidden="true"></span>
       <a href="#about" aria-label="Zur Startseite">
         <img class="logo" src="assets/brand/zweierlei-logo.svg" alt="ZWEIERLEI Wortmarke">
       </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Darstellung umschalten" title="Hell / Dunkel">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
     </header>
 
     <section id="about" class="editorial" aria-label="Brand Story">
@@ -2487,5 +2629,6 @@
       });
     }
   </script>
+  <script src="assets/theme.js?v=1"></script>
 </body>
 </html>

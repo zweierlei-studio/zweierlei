@@ -6,11 +6,20 @@
   <title>Datenschutz - ZWEIERLEI</title>
   <meta name="description" content="Datenschutzerklärung von ZWEIERLEI.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#11100f">
+  <script>
+    (() => {
+      const p = new URLSearchParams(location.search).get("theme");
+      let saved = null;
+      try { saved = localStorage.getItem("zweierlei_site_theme_v1"); } catch {}
+      const t = p === "dark" || p === "light" ? p : (saved === "dark" || saved === "light" ? saved : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
   <link rel="shortcut icon" href="assets/brand/favicon.ico">
-  <link rel="stylesheet" href="assets/legal.css">
+  <link rel="stylesheet" href="assets/legal.css?v=2">
 </head>
 <body>
   <div class="announcement">EINZELSTÜCKE · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO</div>
@@ -21,7 +30,15 @@
       <a href="index.html" aria-label="Zur Startseite">
         <img class="logo" src="assets/brand/zweierlei-logo.svg" alt="ZWEIERLEI Wortmarke">
       </a>
-      <span class="topbar-spacer" aria-hidden="true"></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Darstellung umschalten" title="Hell / Dunkel">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
     </header>
 
     <section class="legal-shell" aria-label="Datenschutzerklärung">
@@ -94,5 +111,6 @@
       </div>
     </footer>
   </main>
+  <script src="assets/theme.js?v=1"></script>
 </body>
 </html>
