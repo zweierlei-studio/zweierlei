@@ -78,6 +78,7 @@ a {
 }
 
 .topbar-link {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   justify-self: start;
   font-size: 10px;
   letter-spacing: 0.18em;
@@ -173,6 +174,7 @@ h1 {
 }
 
 .legal-footer {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   margin-top: clamp(28px, 4vw, 44px);
   padding: 20px 0 8px;
   border-top: 1px solid var(--line);
