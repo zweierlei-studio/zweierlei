@@ -2516,7 +2516,37 @@
       }
     }
 
+    .zwe-mobile-nav {
+      display: none;
+    }
+
     @media (max-width: 819px) {
+      .topbar {
+        margin-bottom: 0;
+      }
+
+      .zwe-mobile-nav {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+        color: var(--muted);
+      }
+
+      .zwe-mobile-nav > * {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      .zwe-mobile-nav [aria-current="page"] {
+        color: var(--ink);
+        text-decoration: underline 1px;
+        text-underline-offset: 4px;
+      }
+
       #about {
         scroll-margin-top: 104px;
       }
@@ -2615,6 +2645,11 @@
         </button>
       </div>
     </header>
+    <nav class="zwe-mobile-nav" aria-label="Hauptnavigation">
+      <a href="https://zweierlei.studio/" aria-current="page">Studio</a>
+      <a href="https://shop.zweierlei.studio/">Shop</a>
+      <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram</a>
+    </nav>
 
     <section id="about" class="editorial" aria-label="Brand Story">
       <article class="split">
