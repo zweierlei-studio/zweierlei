@@ -2451,83 +2451,64 @@
       display: block;
     }
 
-    /* Reduzierter Editorial-Footer (identisch zum Shop-Drop-Screen) */
+    /* Editorial footer */
+    .site:has(> .foot) {
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
     .foot {
-      margin-top: clamp(24px, 4vw, 48px);
-      padding: 0;
-      border-top: 1px solid var(--line);
-      display: block !important;
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 24px;
       width: 100%;
+      margin-top: clamp(24px, 4vw, 48px);
+      padding: 8px 0 4px;
+      border-top: 1px solid var(--line);
       text-align: left;
       font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      color: var(--subtle);
-    }
-
-    .foot-mobile {
-      width: 100%;
-      padding: 18px 0 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--muted);
-    }
-
-    .foot-mobile a {
-      font-size: inherit;
-      color: inherit;
-      transition: color 0.16s ease;
-    }
-
-    .foot-mobile a:hover {
-      color: var(--ink);
-    }
-
-    .foot-inner {
-      width: 100%;
-      padding: 6px 0 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px 24px;
-      font-size: 9.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--subtle);
     }
 
     .foot-brand {
       display: none;
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--subtle);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
     }
 
     .foot-links {
       display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
+      flex-flow: row wrap;
       justify-content: flex-start;
-      gap: 10px 22px;
+      gap: 0 clamp(12px, 4vw, 24px);
     }
 
-    .foot-links a {
-      font-size: inherit;
-      letter-spacing: inherit;
-      text-transform: inherit;
-      color: var(--subtle);
-      transition: color 0.16s ease;
+    .foot .foot-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.4;
+      text-transform: none;
+      color: var(--muted);
     }
 
-    .foot-links a:hover {
+    .foot .foot-links a:hover,
+    .foot .foot-links a:focus-visible {
       color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
       transform: none;
+    }
+
+    .foot .foot-links a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
     }
 
     @media (min-width: 820px) {
@@ -2539,25 +2520,16 @@
         display: inline-flex;
       }
 
-      .foot-mobile {
-        display: none;
-      }
-
-      .foot-inner {
-        padding: 20px 0 26px;
-        font-size: 10px;
-      }
-
       .foot-brand {
         display: inline;
-      }
-
-      .foot-links {
-        gap: 12px 24px;
       }
     }
 
     @media (max-width: 819px) {
+      .foot-links {
+        width: 100%;
+      }
+
       .logo {
         width: min(62vw, 240px);
         max-width: 100%;
@@ -2737,21 +2709,17 @@
     </section>
 
     <footer class="foot">
-      <div class="foot-mobile">
-        <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram ↗</a>
-      </div>
-      <div class="foot-inner">
-        <span class="foot-brand">ZWEIERLEI STUDIO</span>
-        <div class="foot-links">
-          <a href="mailto:hi@zweierlei.studio">Kontakt</a>
-          <a href="impressum.html">Impressum</a>
-          <a href="datenschutz.html">Datenschutz</a>
-        </div>
-      </div>
+      <span class="foot-brand">ZWEIERLEI STUDIO</span>
+      <nav class="foot-links" aria-label="Weitere Links">
+        <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗︎</span></a>
+        <a href="mailto:hi@zweierlei.studio">Kontakt</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
     </footer>
   </main>
   <script>
-    const revealTargets = document.querySelectorAll(".editorial, .label, .foot");
+    const revealTargets = document.querySelectorAll(".editorial, .label");
     if ("IntersectionObserver" in window) {
       document.body.classList.add("motion-reveal");
       const observer = new IntersectionObserver((entries) => {
