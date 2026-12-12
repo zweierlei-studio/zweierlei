@@ -2521,8 +2521,22 @@
     }
 
     @media (max-width: 819px) {
+      .site {
+        padding-top: 0;
+      }
+
       .topbar {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 8px;
+        min-height: 64px;
+        padding: 0;
+        margin-inline: calc(50% - 50vw + clamp(14px, 3.5vw, 44px));
         margin-bottom: 0;
+      }
+
+      .theme-toggle {
+        width: 44px;
+        height: 44px;
       }
 
       .zwe-mobile-nav {
@@ -2537,12 +2551,16 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 0.3em;
         min-width: 44px;
         min-height: 44px;
       }
 
       .zwe-mobile-nav [aria-current="page"] {
         color: var(--ink);
+      }
+
+      .zwe-mobile-nav [aria-current="page"] > :first-child {
         text-decoration: underline 1px;
         text-underline-offset: 4px;
       }
@@ -2556,7 +2574,7 @@
       }
 
       .logo {
-        width: min(62vw, 240px);
+        width: clamp(170px, 54vw, 210px);
         max-width: 100%;
       }
     }
@@ -2646,9 +2664,9 @@
       </div>
     </header>
     <nav class="zwe-mobile-nav" aria-label="Hauptnavigation">
-      <a href="https://zweierlei.studio/" aria-current="page">Studio</a>
-      <a href="https://shop.zweierlei.studio/">Shop</a>
-      <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://zweierlei.studio/" aria-current="page"><span>Studio</span> <span aria-hidden="true">↗︎</span></a>
+      <a href="https://shop.zweierlei.studio/">Shop <span aria-hidden="true">↗︎</span></a>
+      <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗︎</span></a>
     </nav>
 
     <section id="about" class="editorial" aria-label="Brand Story">
