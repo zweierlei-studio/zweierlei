@@ -75,16 +75,47 @@
     } catch {}
   }
 
+  function readThemeCookie() {
+    try {
+      const m = document.cookie.match(/(?:^|;\s*)zweierlei_theme=(dark|light)(?:;|$)/);
+      return m ? m[1] : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeThemeCookie(mode) {
+    try {
+      const dom = /(^|\.)zweierlei\.studio$/i.test(location.hostname) ? "; domain=.zweierlei.studio" : "";
+      const sec = location.protocol === "https:" ? "; Secure" : "";
+      document.cookie = "zweierlei_theme=" + mode + dom + "; path=/; max-age=31536000; SameSite=Lax" + sec;
+    } catch {}
+  }
+
+  function syncThemeLinks(mode) {
+    document.querySelectorAll("a[href]").forEach((a) => {
+      const raw = (a.getAttribute("href") || "").trim();
+      if (!/^https?:\/\/shop\.zweierlei\.studio(\/|$|\?)/i.test(raw)) return;
+      try {
+        const u = new URL(raw);
+        u.searchParams.set("theme", mode);
+        a.setAttribute("href", u.toString());
+      } catch {}
+    });
+  }
+
   function applyTheme(t, fromUser = false) {
     const mode = t === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", mode);
     try { localStorage.setItem(THEME_KEY, mode); } catch {}
+    writeThemeCookie(mode);
     if (themeMeta) {
       themeMeta.setAttribute("content", mode === "dark" ? "#0b0b0b" : "#ffffff");
     }
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(mode === "dark"));
     });
+    syncThemeLinks(mode);
     if (fromUser) track("design-umgeschaltet", { modus: mode, seite: location.pathname });
   }
 
@@ -159,6 +190,19 @@
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       applyTheme(next, true);
     });
+  });
+
+  window.addEventListener("pageshow", () => {
+    const ck = readThemeCookie();
+    if (ck && ck !== document.documentElement.getAttribute("data-theme")) {
+      applyTheme(ck, false);
+    }
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key === THEME_KEY && (e.newValue === "dark" || e.newValue === "light")) {
+      applyTheme(e.newValue, false);
+    }
   });
 
   document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {

@@ -6,14 +6,32 @@
   <title>Datenschutz - ZWEIERLEI</title>
   <meta name="description" content="Datenschutzerklärung von ZWEIERLEI.">
   <meta name="robots" content="index,follow">
-  <meta name="theme-color" content="#11100f">
+  <meta name="theme-color" content="#0b0b0b">
   <script>
     (() => {
-      const p = new URLSearchParams(location.search).get("theme");
+      const u = new URL(location.href);
+      const p = u.searchParams.get("theme");
+      let ck = null;
+      try {
+        const m = document.cookie.match(/(?:^|;\s*)zweierlei_theme=(dark|light)(?:;|$)/);
+        if (m) ck = m[1];
+      } catch {}
       let saved = null;
       try { saved = localStorage.getItem("zweierlei_site_theme_v1"); } catch {}
-      const t = p === "dark" || p === "light" ? p : (saved === "dark" || saved === "light" ? saved : "dark");
+      const t = (p === "dark" || p === "light") ? p : (ck || ((saved === "dark" || saved === "light") ? saved : "dark"));
       document.documentElement.setAttribute("data-theme", t);
+      if (p === "dark" || p === "light") {
+        try { localStorage.setItem("zweierlei_site_theme_v1", t); } catch {}
+        try {
+          const dom = /(^|\.)zweierlei\.studio$/i.test(location.hostname) ? "; domain=.zweierlei.studio" : "";
+          const sec = location.protocol === "https:" ? "; Secure" : "";
+          document.cookie = "zweierlei_theme=" + t + dom + "; path=/; max-age=31536000; SameSite=Lax" + sec;
+        } catch {}
+        try {
+          u.searchParams.delete("theme");
+          history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+        } catch {}
+      }
     })();
   </script>
   <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
@@ -120,6 +138,6 @@
       </div>
     </footer>
   </main>
-  <script src="assets/theme.js?v=3"></script>
+  <script src="assets/theme.js?v=5"></script>
 </body>
 </html>
