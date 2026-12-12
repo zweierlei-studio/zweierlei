@@ -2654,6 +2654,44 @@
     html[data-theme="dark"] .collage figure {
       background: var(--soft-2);
     }
+
+    .lang-toggle {
+      min-width: 34px;
+      height: 40px;
+      padding: 0 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+
+    .lang-toggle:hover {
+      color: var(--ink);
+    }
+
+    .lang-toggle:focus-visible {
+      outline: 1.5px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 819px) {
+      .topbar {
+        grid-template-columns: 76px 1fr 76px;
+      }
+
+      .topbar-right {
+        gap: 2px;
+      }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -2668,8 +2706,8 @@
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="8516e0a0-079f-48cb-a4d6-e794cbd708f6" data-domains="zweierlei.studio,www.zweierlei.studio"></script>
 </head>
-<body>
-  <div class="announcement">EINZELSTÜCKE · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO</div>
+<body data-page="home">
+  <div class="announcement" data-i18n="announcement">EINZELSTÜCKE · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO</div>
 
   <main class="site">
     <header class="topbar">
@@ -2680,6 +2718,7 @@
         <img class="logo" src="assets/brand/zweierlei-logo.svg" alt="ZWEIERLEI Wortmarke">
       </a>
       <div class="topbar-right">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English" title="Switch to English">EN</button>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Darstellung umschalten" title="Hell / Dunkel">
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
@@ -2706,10 +2745,10 @@
           </picture>
         </figure>
         <div class="copy">
-          <h2>Hi, wir sind...</h2>
-          <p>...Kathi &amp; Soni von ZWEIERLEI.</p>
-          <p>Seit über 20 Jahren engst verbunden, leben wir mittlerweile in Bad Nauheim und sind schon immer gemeinsam kreativ unterwegs.</p>
-          <p>Nachdem wir bereits Ende 2022 unsere Leidenschaft für Polymer Ton gefunden haben, haben wir 2025 unser Label ZWEIERLEI gegründet.</p>
+          <h2 data-i18n="about_h2">Hi, wir sind...</h2>
+          <p data-i18n="about_p1">...Kathi &amp; Soni von ZWEIERLEI.</p>
+          <p data-i18n="about_p2">Seit über 20 Jahren engst verbunden, leben wir mittlerweile in Bad Nauheim und sind schon immer gemeinsam kreativ unterwegs.</p>
+          <p data-i18n="about_p3">Nachdem wir bereits Ende 2022 unsere Leidenschaft für Polymer Ton gefunden haben, haben wir 2025 unser Label ZWEIERLEI gegründet.</p>
         </div>
       </article>
 
@@ -2721,10 +2760,10 @@
           </picture>
         </figure>
         <div class="copy">
-          <h2>Wir arbeiten mit...</h2>
-          <p>Aus Polymer Ton, Edelstahl, Messing und vergoldeten Details entstehen in Handarbeit Stücke mit ganz eigenem Charakter.</p>
-          <p>Dank des Werkstoffes bleiben selbst große Designs federleicht und angenehm zu tragen. Das Material ist wandlungsfähig und nahezu jedes Design ein Unikat.</p>
-          <p>Trends fließen ein - doch den Rest machen wir auf unsere Weise.</p>
+          <h2 data-i18n="work_h2">Wir arbeiten mit...</h2>
+          <p data-i18n="work_p1">Aus Polymer Ton, Edelstahl, Messing und vergoldeten Details entstehen in Handarbeit Stücke mit ganz eigenem Charakter.</p>
+          <p data-i18n="work_p2">Dank des Werkstoffes bleiben selbst große Designs federleicht und angenehm zu tragen. Das Material ist wandlungsfähig und nahezu jedes Design ein Unikat.</p>
+          <p data-i18n="work_p3">Trends fließen ein - doch den Rest machen wir auf unsere Weise.</p>
         </div>
       </article>
     </section>
@@ -2760,8 +2799,8 @@
           </picture>
         </figure>
         <div class="copy">
-          <h2>DAS MACHT UNSER LABEL AUS...</h2>
-          <p>Wir entwerfen handgefertigt fast ausschließlich Einzelstücke - Dinge zum "Habenwollen", Ohrschmuck mit Meinung und nicht copy-and-paste-Designs.</p>
+          <h2 data-i18n="label_h2">DAS MACHT UNSER LABEL AUS...</h2>
+          <p data-i18n="label_p1">Wir entwerfen handgefertigt fast ausschließlich Einzelstücke - Dinge zum "Habenwollen", Ohrschmuck mit Meinung und nicht copy-and-paste-Designs.</p>
         </div>
       </article>
     </section>
@@ -2775,10 +2814,10 @@
           </picture>
         </figure>
         <div class="copy">
-          <h2>IHR &amp; WIR...</h2>
-          <p>Zweierlei wächst durch Begegnungen mit Menschen, Orten und Ideen.</p>
-          <p>Ob Concept Store, Designmarkt oder Pop-up-Event: Wir freuen uns über Kooperationen, die zu uns passen - und zu euch.</p>
-          <p>Lasst uns gemeinsam Schönes zeigen, teilen und entdecken. Ihr habt einen Laden, eine Bühne, einen besonderen Ort? Wir bringen Farben, Formen und Handwerk mit. Wir freuen uns auf euer Konzept, euer Interesse, eure Einladung.</p>
+          <h2 data-i18n="values_h2">IHR &amp; WIR...</h2>
+          <p data-i18n="values_p1">Zweierlei wächst durch Begegnungen mit Menschen, Orten und Ideen.</p>
+          <p data-i18n="values_p2">Ob Concept Store, Designmarkt oder Pop-up-Event: Wir freuen uns über Kooperationen, die zu uns passen - und zu euch.</p>
+          <p data-i18n="values_p3">Lasst uns gemeinsam Schönes zeigen, teilen und entdecken. Ihr habt einen Laden, eine Bühne, einen besonderen Ort? Wir bringen Farben, Formen und Handwerk mit. Wir freuen uns auf euer Konzept, euer Interesse, eure Einladung.</p>
         </div>
       </article>
     </section>
@@ -2787,9 +2826,9 @@
       <span class="foot-brand">ZWEIERLEI STUDIO</span>
       <nav class="foot-links" aria-label="Weitere Links">
         <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗︎</span></a>
-        <a href="mailto:hi@zweierlei.studio">Kontakt</a>
-        <a href="impressum.html">Impressum</a>
-        <a href="datenschutz.html">Datenschutz</a>
+        <a href="mailto:hi@zweierlei.studio" data-i18n="nav_contact">Kontakt</a>
+        <a href="impressum.html" data-i18n="nav_imprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="nav_privacy">Datenschutz</a>
       </nav>
     </footer>
   </main>
@@ -2812,6 +2851,6 @@
       });
     }
   </script>
-  <script src="assets/theme.js?v=2"></script>
+  <script src="assets/theme.js?v=3"></script>
 </body>
 </html>
