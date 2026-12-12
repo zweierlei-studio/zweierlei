@@ -2251,9 +2251,9 @@
         gap: clamp(18px, 4.6vw, 24px);
       }
 
-      .split .copy,
+      .split:not(.reverse) .copy,
       .split.reverse .copy,
-      .story-split .copy,
+      .story-split:not(.reverse) .copy,
       .story-split.reverse .copy {
         justify-self: stretch;
         justify-items: center;
@@ -2554,6 +2554,10 @@
         grid-column: 1 / -1;
         grid-row: 2;
         justify-self: center;
+      }
+
+      #about {
+        scroll-margin-top: 140px;
       }
 
       .foot-links {
