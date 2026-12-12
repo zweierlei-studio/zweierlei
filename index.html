@@ -2372,25 +2372,7 @@
     }
 
     .topbar-left {
-      justify-self: start;
       display: none;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .topbar-nav-link {
-      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: color 0.16s ease;
-      white-space: nowrap;
-    }
-
-    .topbar-nav-link:hover {
-      color: var(--ink);
     }
 
     .topbar-brand {
@@ -2502,22 +2484,93 @@
       outline-offset: 3px;
     }
 
+    .zwe-mobile-nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      color: var(--muted);
+    }
+
+    .zwe-mobile-nav > * {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3em;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .zwe-mobile-nav [aria-current="page"] {
+      color: var(--ink);
+    }
+
+    .zwe-mobile-nav [aria-current="page"] > :first-child {
+      text-decoration: underline 1px;
+      text-underline-offset: 4px;
+    }
+
     @media (min-width: 820px) {
-      .topbar {
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      .site {
+        padding-top: 0;
       }
 
-      .topbar-left {
-        display: inline-flex;
+      .topbar {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        min-height: 73px; /* 72px plus Trennlinie */
+        margin-inline: calc(50% - 50vw);
+        margin-bottom: 0;
+        /* Gleicher Seitenabstand und 1320px Inhaltsbreite wie im Shop. */
+        padding: 0 max(clamp(14px, 3.5vw, 44px), 50vw - 660px);
+      }
+
+      .logo {
+        width: 236px;
+      }
+
+      .theme-toggle {
+        width: 44px;
+        height: 44px;
+      }
+
+      .zwe-mobile-nav {
+        margin-inline: calc(50% - 50vw);
+        margin-bottom: clamp(18px, 3vw, 32px);
+        gap: 40px;
+        min-height: 48px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+
+      .zwe-mobile-nav > * + * {
+        position: relative;
+      }
+
+      .zwe-mobile-nav > * + *::before {
+        content: "";
+        position: absolute;
+        left: -20px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: var(--subtle);
+      }
+
+      .zwe-mobile-nav a:hover,
+      .zwe-mobile-nav a:focus-visible {
+        color: var(--ink);
+      }
+
+      .zwe-mobile-nav a:focus-visible {
+        outline: 1.5px solid currentColor;
+        outline-offset: 2px;
       }
 
       .foot-brand {
         display: inline;
       }
-    }
-
-    .zwe-mobile-nav {
-      display: none;
     }
 
     @media (max-width: 819px) {
@@ -2537,32 +2590,6 @@
       .theme-toggle {
         width: 44px;
         height: 44px;
-      }
-
-      .zwe-mobile-nav {
-        display: flex;
-        justify-content: center;
-        gap: 24px;
-        font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-        color: var(--muted);
-      }
-
-      .zwe-mobile-nav > * {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.3em;
-        min-width: 44px;
-        min-height: 44px;
-      }
-
-      .zwe-mobile-nav [aria-current="page"] {
-        color: var(--ink);
-      }
-
-      .zwe-mobile-nav [aria-current="page"] > :first-child {
-        text-decoration: underline 1px;
-        text-underline-offset: 4px;
       }
 
       #about {
