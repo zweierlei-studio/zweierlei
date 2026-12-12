@@ -8,7 +8,7 @@
 
   const COPY = {
     de: {
-      title_home: "ZWEIERLEI - Portfolio",
+      title_home: "ZWEIERLEI — Handgefertigte Ohrringe aus Polymer Clay · Bad Nauheim",
       title_imprint: "Impressum — ZWEIERLEI",
       title_privacy: "Datenschutz — ZWEIERLEI",
       announcement: "EINZELSTÜCKE · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO",
@@ -37,7 +37,7 @@
       lang_aria: "Switch to English"
     },
     en: {
-      title_home: "ZWEIERLEI — Handmade Earrings",
+      title_home: "ZWEIERLEI — Handmade Polymer Clay Earrings · Bad Nauheim",
       title_imprint: "Imprint — ZWEIERLEI",
       title_privacy: "Privacy Policy — ZWEIERLEI",
       announcement: "ONE-OF-A-KIND PIECES · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO",
