@@ -6,7 +6,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://zweierlei.studio/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://zweierlei.studio/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zweierlei.studio/" />
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,25 +15,32 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://zweierlei.studio/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://zweierlei.studio/?lang=en" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://zweierlei.studio/" />
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://zweierlei.studio/galerie/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zweierlei.studio/widerruf.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://zweierlei.studio/impressum.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://zweierlei.studio/datenschutz.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://zweierlei.studio/galerie/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>
