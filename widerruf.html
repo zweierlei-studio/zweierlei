@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Widerrufsbelehrung — ZWEIERLEI</title>
+  <meta name="description" content="Gesetzliche Widerrufsbelehrung und Muster-Widerrufsformular von ZWEIERLEI.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0b0b0b">
+  <script>
+    (() => {
+      const u = new URL(location.href);
+      const p = u.searchParams.get("theme");
+      let ck = null;
+      try {
+        const m = document.cookie.match(/(?:^|;\s*)zweierlei_theme=(dark|light)(?:;|$)/);
+        if (m) ck = m[1];
+      } catch {}
+      let saved = null;
+      try { saved = localStorage.getItem("zweierlei_site_theme_v1"); } catch {}
+      const t = (p === "dark" || p === "light") ? p : (ck || ((saved === "dark" || saved === "light") ? saved : "dark"));
+      document.documentElement.setAttribute("data-theme", t);
+      if (p === "dark" || p === "light") {
+        try { localStorage.setItem("zweierlei_site_theme_v1", t); } catch {}
+        try {
+          const dom = /(^|\.)zweierlei\.studio$/i.test(location.hostname) ? "; domain=.zweierlei.studio" : "";
+          const sec = location.protocol === "https:" ? "; Secure" : "";
+          document.cookie = "zweierlei_theme=" + t + dom + "; path=/; max-age=31536000; SameSite=Lax" + sec;
+        } catch {}
+        try {
+          u.searchParams.delete("theme");
+          history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+        } catch {}
+      }
+    })();
+  </script>
+  <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
+  <link rel="shortcut icon" href="assets/brand/favicon.ico">
+  <link rel="stylesheet" href="assets/legal.css?v=4">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="8516e0a0-079f-48cb-a4d6-e794cbd708f6" data-domains="zweierlei.studio,www.zweierlei.studio"></script>
+</head>
+<body data-page="withdrawal">
+  <div class="announcement" data-i18n="announcement">EINZELSTÜCKE · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO</div>
+
+  <main class="site">
+    <header class="topbar">
+      <a class="topbar-link" href="index.html" data-i18n="nav_back_studio">← Studio</a>
+      <a href="index.html" aria-label="Zur Startseite">
+        <img class="logo" src="assets/brand/zweierlei-logo.svg" alt="ZWEIERLEI Wortmarke">
+      </a>
+      <div class="topbar-right">
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English" title="Switch to English">EN</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Darstellung umschalten" title="Hell / Dunkel">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      </div>
+    </header>
+
+    <section class="legal-shell" aria-label="Widerrufsbelehrung">
+      <p class="page-kicker">Rechtliches</p>
+      <h1>Widerruf</h1>
+      <p class="intro">Gesetzliche Widerrufsbelehrung und Muster-Widerrufsformular für Verbraucher (§ 13 BGB). Wir gewähren ausschließlich das gesetzliche Widerrufsrecht und kein freiwilliges Rückgaberecht.</p>
+      <p class="legal-en-note" data-legal-en-note="legal_note_withdrawal" hidden></p>
+
+      <div class="legal-grid">
+        <article class="legal-card">
+          <h2>Widerrufsrecht</h2>
+          <p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p>
+          <p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem Sie oder ein von Ihnen benannter Dritter, der nicht der Beförderer ist, die Waren (bei einer einheitlichen Bestellung mehrerer getrennt gelieferter Waren die letzte Ware) in Besitz genommen haben bzw. hat.</p>
+          <p>Um Ihr Widerrufsrecht auszuüben, müssen Sie uns:</p>
+          <p>
+            <strong>Katharina Rausch &amp; Sonja Jung GbR</strong><br>
+            Uhlandstr. 10<br>
+            61231 Bad Nauheim<br>
+            Deutschland<br>
+            E-Mail: <a href="mailto:hi@zweierlei.studio">hi@zweierlei.studio</a>
+          </p>
+          <p>mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>
+          <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p>
+        </article>
+
+        <article class="legal-card">
+          <h2>Folgen des Widerrufs</h2>
+          <p>Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p>
+          <p>Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis Sie den Nachweis erbracht haben, dass Sie die Waren zurückgesandt haben, je nachdem, welches der frühere Zeitpunkt ist.</p>
+          <p>Sie haben die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem Sie uns über den Widerruf dieses Vertrags unterrichten, an uns zurückzusenden oder zu übergeben:</p>
+          <p>
+            <strong>Katharina Rausch &amp; Sonja Jung GbR</strong><br>
+            Uhlandstr. 10<br>
+            61231 Bad Nauheim<br>
+            Deutschland
+          </p>
+          <p>Die Frist ist gewahrt, wenn Sie die Waren vor Ablauf der Frist von vierzehn Tagen absenden.</p>
+          <p><strong>Sie tragen die unmittelbaren Kosten der Rücksendung der Waren.</strong></p>
+          <p>Sie müssen für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</p>
+        </article>
+
+        <article class="legal-card">
+          <h2>Vorzeitiges Erlöschen des Widerrufsrechts (Hygieneversiegelung)</h2>
+          <p>Das Widerrufsrecht erlischt gemäß § 312g Abs. 2 Satz 1 Nr. 3 BGB vorzeitig bei Verträgen zur Lieferung versiegelter Waren, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet sind, wenn ihre Versiegelung nach der Lieferung entfernt wurde.</p>
+          <p>Unsere Ohrringe werden aus Hygienegründen versiegelt versendet. Nach dem Öffnen oder Entfernen des Hygienesiegels ist eine Rückgabe bzw. ein Widerruf ausgeschlossen. Bei unversehrtem Siegel bleibt das gesetzliche 14-tägige Widerrufsrecht unberührt.</p>
+          <p>Ein über das gesetzliche Widerrufsrecht hinausgehendes freiwilliges Rückgabe- oder Umtauschrecht besteht nicht.</p>
+        </article>
+
+        <article class="legal-card" id="muster-widerrufsformular">
+          <h2>Muster-Widerrufsformular</h2>
+          <p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück – z. B. per E-Mail an <a href="mailto:hi@zweierlei.studio">hi@zweierlei.studio</a> oder per Post.)</p>
+          <p>
+            An:<br>
+            Katharina Rausch &amp; Sonja Jung GbR<br>
+            Uhlandstr. 10<br>
+            61231 Bad Nauheim<br>
+            Deutschland<br>
+            E-Mail: hi@zweierlei.studio
+          </p>
+          <p>
+            Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*):<br>
+            — Bestellt am (*) / erhalten am (*):<br>
+            — Bestellnummer (optional):<br>
+            — Name des/der Verbraucher(s):<br>
+            — Anschrift des/der Verbraucher(s):<br>
+            — Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):<br>
+            — Datum:
+          </p>
+          <p><em>(*) Unzutreffendes streichen.</em></p>
+        </article>
+      </div>
+
+      <p class="legal-meta">Stand: 14. Dezember 2026</p>
+    </section>
+
+    <footer class="legal-footer">
+      <span class="legal-brand">ZWEIERLEI STUDIO</span>
+      <div class="legal-links">
+        <a href="index.html" data-i18n="nav_studio">Studio</a>
+        <a href="https://shop.zweierlei.studio/">Shop</a>
+        <a href="mailto:hi@zweierlei.studio" data-i18n="nav_contact">Kontakt</a>
+        <a href="impressum.html" data-i18n="nav_imprint">Impressum</a>
+        <a href="datenschutz.html" data-i18n="nav_privacy">Datenschutz</a>
+      </div>
+    </footer>
+  </main>
+  <script src="assets/theme.js?v=6"></script>
+</body>
+</html>

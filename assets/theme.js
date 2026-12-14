@@ -11,12 +11,14 @@
       title_home: "ZWEIERLEI — Handgefertigte Ohrringe aus Polymer Clay · Bad Nauheim",
       title_imprint: "Impressum — ZWEIERLEI",
       title_privacy: "Datenschutz — ZWEIERLEI",
+      title_withdrawal: "Widerrufsbelehrung — ZWEIERLEI",
       announcement: "EINZELSTÜCKE · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO",
       nav_back_studio: "← Studio",
       nav_studio: "Studio",
       nav_contact: "Kontakt",
       nav_imprint: "Impressum",
       nav_privacy: "Datenschutz",
+      nav_withdrawal: "Widerruf",
       about_h2: "Hi, wir sind...",
       about_p1: "...Kathi & Soni von ZWEIERLEI.",
       about_p2: "Seit über 20 Jahren engst verbunden, leben wir mittlerweile in Bad Nauheim und sind schon immer gemeinsam kreativ unterwegs.",
@@ -33,6 +35,7 @@
       values_p3: "Lasst uns gemeinsam Schönes zeigen, teilen und entdecken. Ihr habt einen Laden, eine Bühne, einen besonderen Ort? Wir bringen Farben, Formen und Handwerk mit. Wir freuen uns auf euer Konzept, euer Interesse, eure Einladung.",
       legal_note_imprint: "",
       legal_note_privacy: "",
+      legal_note_withdrawal: "",
       theme_aria: "Darstellung umschalten",
       lang_aria: "Switch to English"
     },
@@ -40,12 +43,14 @@
       title_home: "ZWEIERLEI — Handmade Polymer Clay Earrings · Bad Nauheim",
       title_imprint: "Imprint — ZWEIERLEI",
       title_privacy: "Privacy Policy — ZWEIERLEI",
+      title_withdrawal: "Cancellation & Withdrawal — ZWEIERLEI",
       announcement: "ONE-OF-A-KIND PIECES · HANDMADE IN BAD NAUHEIM · ZWEIERLEI STUDIO",
       nav_back_studio: "← Studio",
       nav_studio: "Studio",
       nav_contact: "Contact",
       nav_imprint: "Imprint",
       nav_privacy: "Privacy",
+      nav_withdrawal: "Withdrawal",
       about_h2: "Hi, we are...",
       about_p1: "...Kathi & Soni from ZWEIERLEI.",
       about_p2: "Closely connected for over 20 years, we now live in Bad Nauheim, Germany, and have always explored our creativity together.",
@@ -62,6 +67,7 @@
       values_p3: "Let's showcase, share, and discover beautiful things together. Do you have a shop, a stage, or a special space? We bring colors, shapes, and craftsmanship. We'd love to hear your concept, your ideas, or your invitation.",
       legal_note_imprint: "Note: Under German law (§ 5 DDG), our official Legal Notice (Impressum) is provided in German.",
       legal_note_privacy: "Note: Under German and EU data protection law, our official Privacy Policy (Datenschutzerklärung) is provided in German.",
+      legal_note_withdrawal: "Note: Under German consumer law (Art. 246a EGBGB), our official Cancellation & Withdrawal Policy (Widerrufsbelehrung) is provided in German.",
       theme_aria: "Toggle light/dark mode",
       lang_aria: "Auf Deutsch wechseln"
     }
@@ -125,7 +131,7 @@
       if (!raw || raw.startsWith("#") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
       const isInternalOrShop =
         /^(https?:\/\/)?(shop\.)?zweierlei\.studio(\/|$|\?)/i.test(raw) ||
-        /^(index|impressum|datenschutz)\.html($|\?)/i.test(raw);
+        /^(index|impressum|datenschutz|widerruf)\.html($|\?)/i.test(raw);
       if (!isInternalOrShop) return;
       try {
         const u = new URL(raw, location.href);
@@ -227,6 +233,8 @@
       track("rechtliches-klick", { ziel: "impressum", seite });
     } else if (/datenschutz\.html/i.test(href)) {
       track("rechtliches-klick", { ziel: "datenschutz", seite });
+    } else if (/widerruf\.html/i.test(href)) {
+      track("rechtliches-klick", { ziel: "widerruf", seite });
     }
   });
 })();
