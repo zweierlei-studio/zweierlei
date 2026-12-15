@@ -39,9 +39,6 @@
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" sizes="180x180">
   <link rel="shortcut icon" href="assets/brand/favicon.ico">
   <link rel="canonical" href="https://zweierlei.studio/">
-  <link rel="alternate" hreflang="de" href="https://zweierlei.studio/">
-  <link rel="alternate" hreflang="en" href="https://zweierlei.studio/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://zweierlei.studio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZWEIERLEI — Handgefertigte Ohrringe aus Polymer Clay · Bad Nauheim">
   <meta property="og:description" content="Handgefertigte, federleichte Ohrringe aus Polymer Clay, Edelstahl und Messing – fast ausschließlich Einzelstücke aus Bad Nauheim.">
@@ -2715,17 +2712,36 @@
         gap: 2px;
       }
     }
+
+    .studio-hero-h1 {
+      margin: 0 auto clamp(20px, 3vw, 34px);
+      padding: 0 8px;
+      text-align: center;
+      font-family: "Genome", "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: clamp(11px, 1.15vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
   </style>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "JewelryStore",
-  "name": "ZWEIERLEI",
+  "name": "ZWEIERLEI Studio",
+  "alternateName": "ZWEIERLEI",
   "legalName": "Katharina Rausch & Sonja Jung GbR",
   "description": "Handgefertigte, federleichte Ohrringe aus Polymer Clay, Edelstahl und Messing – fast ausschließlich Einzelstücke aus dem Studio in Bad Nauheim.",
   "url": "https://zweierlei.studio/",
-  "image": "https://zweierlei.studio/assets/studio/zweierlei-ohrringe-schwarz-marmor-displaykarten.jpg",
+  "image": "https://zweierlei.studio/assets/studio/zweierlei-ohrringe-schwarz-marmor-displaykarten.webp",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 50.3667,
+    "longitude": 8.7495
+  },
   "logo": "https://shop.zweierlei.studio/assets/brand/zweierlei-logo-black-1024.png",
   "email": "hi@zweierlei.studio",
   "address": {
@@ -2776,6 +2792,7 @@
     </nav>
 
     <section id="about" class="editorial" aria-label="Brand Story">
+      <h1 class="studio-hero-h1" data-i18n="hero_h1">Handgefertigte Ohrringe aus Polymer Clay · Bad Nauheim</h1>
       <article class="split">
         <figure class="split-media">
           <picture>
@@ -2864,6 +2881,11 @@
     <footer class="foot">
       <span class="foot-brand">ZWEIERLEI STUDIO</span>
       <nav class="foot-links" aria-label="Weitere Links">
+        <a href="/galerie/">Galerie</a>
+        <a href="https://shop.zweierlei.studio/creolen/">Creolen</a>
+        <a href="https://shop.zweierlei.studio/ohrstecker/">Ohrstecker</a>
+        <a href="https://shop.zweierlei.studio/haenger/">Hänger</a>
+        <a href="https://shop.zweierlei.studio/polymer-clay-ohrringe/">Ohrringe</a>
         <a href="https://www.instagram.com/zweierlei_studio" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗︎</span></a>
         <a href="mailto:hi@zweierlei.studio" data-i18n="nav_contact">Kontakt</a>
         <a href="widerruf.html" data-i18n="nav_withdrawal">Widerruf</a>
