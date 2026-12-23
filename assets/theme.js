@@ -100,18 +100,6 @@
     } catch {}
   }
 
-  function syncThemeLinks(mode) {
-    document.querySelectorAll("a[href]").forEach((a) => {
-      const raw = (a.getAttribute("href") || "").trim();
-      if (!/^https?:\/\/shop\.zweierlei\.studio(\/|$|\?)/i.test(raw)) return;
-      try {
-        const u = new URL(raw);
-        u.searchParams.set("theme", mode);
-        a.setAttribute("href", u.toString());
-      } catch {}
-    });
-  }
-
   function applyTheme(t, fromUser = false) {
     const mode = t === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", mode);
@@ -123,7 +111,6 @@
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(mode === "dark"));
     });
-    syncThemeLinks(mode);
     if (fromUser) track("design-umgeschaltet", { modus: mode, seite: location.pathname });
   }
 
