@@ -1,0 +1,8 @@
+/              /index.html             200
+/galerie       /galerie/               301
+/galerie/      /galerie/index.html     200
+/kollektion    /kollektion/            301
+/kollektion/   /kollektion/index.html  200
+/impressum     /impressum.html         200
+/widerruf      /widerruf.html          200
+/datenschutz   /datenschutz.html       200
